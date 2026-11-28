@@ -1,0 +1,8 @@
+{
+  "description": ".pdfjs テンプレートをファイルから直接 GUI デザイナーで編集し、PDF を出力する（VS Code / Cursor）",
+  "editor.displayName": "PDF テンプレート デザイナー",
+  "command.new": "新しい PDF テンプレートを作成",
+  "command.openDesigner": "デザイナーで開く",
+  "command.openAsText": "JSON（テキスト）で開く",
+  "command.exportPdf": "PDF を出力"
+}

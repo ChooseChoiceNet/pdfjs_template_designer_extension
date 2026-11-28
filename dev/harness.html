@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  Harness for trying the extension's webview in a browser (mocks the VS Code API).
+  Run `npm run dev` at the repository root → http://localhost:5173/packages/pdfjs-template-vscode/dev/harness.html
+  Build first with `node packages/pdfjs-template-vscode/build.mjs`
+-->
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Webview harness</title>
+    <link rel="stylesheet" href="../dist/webview/webview.css" />
+    <style>
+      :root {
+        --vscode-editor-background: #1f1f1f;
+        --vscode-sideBar-background: #181818;
+        --vscode-editorWidget-background: #252526;
+        --vscode-foreground: #cccccc;
+        --vscode-descriptionForeground: #9d9d9d;
+        --vscode-panel-border: #2b2b2b;
+        --vscode-button-background: #0078d4;
+        --vscode-button-foreground: #ffffff;
+        --vscode-list-hoverBackground: #2a2d2e;
+        --vscode-focusBorder: #0078d4;
+        --vscode-input-background: #313131;
+        --vscode-input-foreground: #cccccc;
+        --vscode-font-family: -apple-system, 'Segoe UI', sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Mocked document and extension
+      // The Vite dev server injects an import of /@vite/client into .mjs files, so strip it from the worker (not needed in a real webview)
+      const origFetch = window.fetch
+      window.fetch = async (url, ...rest) => {
+        const res = await origFetch(url, ...rest)
+        if (!String(url).includes('pdf.worker')) return res
+        const code = (await res.text()).replace(/^import \{[^}]*\} from "\/@vite\/client";/, '')
+        return new Response(code, { headers: { 'Content-Type': 'text/javascript' } })
+      }
+      // ?lang=en to try the English UI
+      if (new URLSearchParams(location.search).get('lang') === 'en') document.documentElement.lang = 'en'
+      window.__doc = ''
+      window.__log = []
+      const send = (m) => window.dispatchEvent(new MessageEvent('message', { data: m }))
+      window.acquireVsCodeApi = () => ({
+        postMessage(m) {
+          window.__log.push(m.type)
+          if (m.type === 'ready')
+            setTimeout(() =>
+              send({
+                type: 'init',
+                data: {
+                  text: window.__doc,
+                  fileName: 'test.pdfjs',
+                  fonts: { gothic: '/fonts/BIZUDPGothic-Regular.ttf', gothicBold: '/fonts/BIZUDPGothic-Bold.ttf', mincho: '/fonts/BIZUDPMincho-Regular.ttf' },
+                  workerUri: '../dist/pdf.worker.min.mjs',
+                  cmapUri: '../dist/cmaps/',
+                  locale: document.documentElement.lang === 'en' ? 'en' : 'ja',
+                },
+              }),
+            )
+          if (m.type === 'edit') window.__doc = m.text
+          if (m.type === 'saveFile') {
+            window.__saved = { name: m.fileName, size: m.data.length, binary: m.binary }
+            setTimeout(() => send({ type: 'result', id: m.id, ok: true, value: '/tmp/' + m.fileName }))
+          }
+          if (m.type === 'openFile') setTimeout(() => send({ type: 'result', id: m.id, ok: true, value: null }))
+        },
+      })
+    </script>
+    <script type="module">
+      const { createSampleDesign, stringifyDesign } = await import('/packages/pdfjs-template/src/index.ts')
+      window.__doc = stringifyDesign(createSampleDesign())
+      await import('../dist/webview/webview.js')
+    </script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "description": "Edit .pdfjs PDF templates in a GUI designer straight from the file, and export PDFs (VS Code / Cursor)",
+  "editor.displayName": "PDF Template Designer",
+  "command.new": "Create a New PDF Template",
+  "command.openDesigner": "Open in Designer",
+  "command.openAsText": "Open as JSON (Text)",
+  "command.exportPdf": "Export PDF"
+}

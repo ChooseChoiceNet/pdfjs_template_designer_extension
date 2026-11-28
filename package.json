@@ -1,0 +1,60 @@
+{
+  "name": "pdfjs-template-designer",
+  "displayName": "PDF Template Designer (.pdfjs)",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "pdfjs-template",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Visualization", "Other"],
+  "keywords": ["pdf", "template", "report", "designer"],
+  "main": "./dist/extension.cjs",
+  "l10n": "./l10n",
+  "activationEvents": [],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "pdfjsTemplate.designer",
+        "displayName": "%editor.displayName%",
+        "selector": [{ "filenamePattern": "*.pdfjs" }],
+        "priority": "default"
+      }
+    ],
+    "languages": [
+      {
+        "id": "json",
+        "extensions": [".pdfjs"]
+      }
+    ],
+    "commands": [
+      { "command": "pdfjsTemplate.new", "title": "%command.new%", "category": "PDF Template" },
+      { "command": "pdfjsTemplate.openDesigner", "title": "%command.openDesigner%", "category": "PDF Template", "icon": "$(layout)" },
+      { "command": "pdfjsTemplate.openAsText", "title": "%command.openAsText%", "category": "PDF Template", "icon": "$(json)" },
+      { "command": "pdfjsTemplate.exportPdf", "title": "%command.exportPdf%", "category": "PDF Template", "icon": "$(file-pdf)" }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "command": "pdfjsTemplate.openDesigner", "when": "resourceExtname == .pdfjs", "group": "navigation@1" },
+        { "command": "pdfjsTemplate.exportPdf", "when": "resourceExtname == .pdfjs", "group": "navigation@2" },
+        { "command": "pdfjsTemplate.new", "when": "explorerResourceIsFolder", "group": "navigation@9" }
+      ],
+      "editor/title": [
+        { "command": "pdfjsTemplate.openDesigner", "when": "resourceExtname == .pdfjs && activeEditor == workbench.editors.files.textFileEditor", "group": "navigation" },
+        { "command": "pdfjsTemplate.openAsText", "when": "activeCustomEditorId == pdfjsTemplate.designer", "group": "navigation" },
+        { "command": "pdfjsTemplate.exportPdf", "when": "activeCustomEditorId == pdfjsTemplate.designer", "group": "navigation" }
+      ],
+      "commandPalette": [
+        { "command": "pdfjsTemplate.openDesigner", "when": "resourceExtname == .pdfjs" },
+        { "command": "pdfjsTemplate.openAsText", "when": "activeCustomEditorId == pdfjsTemplate.designer" },
+        { "command": "pdfjsTemplate.exportPdf", "when": "resourceExtname == .pdfjs || activeCustomEditorId == pdfjsTemplate.designer" }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "package": "node build.mjs && npx @vscode/vsce package --no-dependencies --allow-missing-repository --skip-license --no-rewrite-relative-links -o dist-vsix/"
+  }
+}

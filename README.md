@@ -1,0 +1,54 @@
+# PDF Template Designer（VS Code / Cursor 拡張）
+
+[English](./README.en.md) | **日本語**
+
+PDF テンプレートファイル（`.pdfjs`）を、エディターで開くだけで GUI デザイナーで編集できる VS Code / Cursor 拡張です。
+デザイナーは [`@pdfjs-template/designer`](../pdfjs-template-designer)、PDF の生成は [`@pdfjs-template/core`](../pdfjs-template) を使っています。
+
+> デザイナーの画面・拡張のメッセージ・コマンド名は VS Code の表示言語に合わせます（日本語なら日本語、それ以外は英語）。
+
+## 機能
+
+- `.pdfjs` を開くとデザイナーが起動（内容は JSON のまま。保存・元に戻すは VS Code の文書と連動）
+- セクション・パーツ（ラベル・日時・タイトル・住所・電話番号・宛先・表・線・画像・図形）をドラッグ＆ドロップで配置
+- 複数選択・揃える・吸着・線の接続、表の詳細な書式
+- システムのフォントを選択可能（拡張がフォントフォルダーから探す）
+- プレビュー（PDF.js）と PDF のダウンロード（PDF バージョン・フォントの埋め込みを選択）
+- コマンドで PDF を出力（値は設定値 / ダミーデータ / JSON ファイルから選ぶ）
+- 色は VS Code / Cursor のテーマに追従
+
+## インストール
+
+`.vsix` ファイルから入れます。
+
+- 「拡張機能」ビュー → 「…」 → 「VSIX からインストール…」
+- またはコマンド:
+
+```bash
+code --install-extension pdfjs-template-designer-0.1.0.vsix
+```
+
+```bash
+cursor --install-extension pdfjs-template-designer-0.1.0.vsix
+```
+
+`.vsix` の作り方は [開発ガイド](./docs/ja/development.md) を参照してください。
+
+## 使い方
+
+1. エクスプローラーでフォルダーを右クリック → **新しい PDF テンプレートを作成**（または空の `.pdfjs` ファイルを作って開く）
+2. デザイナーでパーツを配置し、⌘S / Ctrl+S で保存
+3. エディター右上の **PDF を出力**、またはプレビューの **PDF をダウンロード** で PDF を作る
+
+## ドキュメント
+
+| ドキュメント | 内容 |
+| --- | --- |
+| [使い方](./docs/ja/usage.md) | コマンド・メニュー、デザイナーでの編集、PDF の出力、フォント、制限事項 |
+| [開発ガイド](./docs/ja/development.md) | ビルド・パッケージ化、構成、拡張と Webview のメッセージ、デバッグ |
+| [デザイナーの操作ガイド](../pdfjs-template-designer/docs/ja/user-guide.md) | パーツの配置・編集・ショートカット |
+| [テンプレートファイル（.pdfjs）](../pdfjs-template/docs/ja/template-format.md) | JSON の構造 |
+
+## ライセンス
+
+[Apache License 2.0](./LICENSE)。同梱フォント（BIZ UDP ゴシック / BIZ UDP 明朝）は SIL Open Font License 1.1 です（`dist/fonts/OFL.txt`）。
