@@ -3,7 +3,7 @@
 [English](./README.en.md) | **日本語**
 
 PDF テンプレートファイル（`.pdfjs`）を、エディターで開くだけで GUI デザイナーで編集できる VS Code / Cursor 拡張です。
-デザイナーは [`@pdfjs-template/designer`](../pdfjs-template-designer)、PDF の生成は [`@pdfjs-template/core`](../pdfjs-template) を使っています。
+デザイナーは [`@pdfjs-template/designer`](https://github.com/ChooseChoiceNet/pdfjs_template_designer)、PDF の生成は [`@pdfjs-template/core`](https://github.com/ChooseChoiceNet/pdfjs_template_core) を使っています。
 
 > デザイナーの画面・拡張のメッセージ・コマンド名は VS Code の表示言語に合わせます（日本語なら日本語、それ以外は英語）。
 
@@ -17,9 +17,19 @@ PDF テンプレートファイル（`.pdfjs`）を、エディターで開く�
 - コマンドで PDF を出力（値は設定値 / ダミーデータ / JSON ファイルから選ぶ）
 - 色は VS Code / Cursor のテーマに追従
 
+## 関連プロジェクト
+
+| リポジトリ | パッケージ | 役割 |
+| --- | --- | --- |
+| [pdfjs_template_core](https://github.com/ChooseChoiceNet/pdfjs_template_core) | `@pdfjs-template/core` | テンプレート（`.pdfjs`）の読み書きと PDF の生成。UI を持たないライブラリ |
+| [pdfjs_template_designer](https://github.com/ChooseChoiceNet/pdfjs_template_designer) | `@pdfjs-template/designer` | テンプレートを GUI で作る React コンポーネント。PDF の生成とプレビューに core を使う |
+| **pdfjs_template_designer_extension** （このリポジトリ） | VS Code / Cursor 拡張 | `.pdfjs` をエディターで開くとデザイナー（designer）が起動する。PDF の出力には core を使う |
+
+依存の向き: `core` ← `designer` ← 拡張（拡張は designer と core を同梱してビルドします）。
+
 ## インストール
 
-`.vsix` ファイルから入れます。
+`.vsix` ファイルから入れます。動かすのに追加のライブラリは不要です（デザイナー・PDF 生成・フォントはすべて `.vsix` に同梱）。
 
 - 「拡張機能」ビュー → 「…」 → 「VSIX からインストール…」
 - またはコマンド:
@@ -32,7 +42,7 @@ code --install-extension pdfjs-template-designer-0.1.0.vsix
 cursor --install-extension pdfjs-template-designer-0.1.0.vsix
 ```
 
-`.vsix` の作り方は [開発ガイド](./docs/ja/development.md) を参照してください。
+`.vsix` の作り方は [開発ガイド](./docs/ja/development.md) を参照してください（ビルドには core / designer のソースが必要です）。
 
 ## 使い方
 
@@ -46,8 +56,8 @@ cursor --install-extension pdfjs-template-designer-0.1.0.vsix
 | --- | --- |
 | [使い方](./docs/ja/usage.md) | コマンド・メニュー、デザイナーでの編集、PDF の出力、フォント、制限事項 |
 | [開発ガイド](./docs/ja/development.md) | ビルド・パッケージ化、構成、拡張と Webview のメッセージ、デバッグ |
-| [デザイナーの操作ガイド](../pdfjs-template-designer/docs/ja/user-guide.md) | パーツの配置・編集・ショートカット |
-| [テンプレートファイル（.pdfjs）](../pdfjs-template/docs/ja/template-format.md) | JSON の構造 |
+| [デザイナーの操作ガイド](https://github.com/ChooseChoiceNet/pdfjs_template_designer/blob/main/docs/ja/user-guide.md) | パーツの配置・編集・ショートカット |
+| [テンプレートファイル（.pdfjs）](https://github.com/ChooseChoiceNet/pdfjs_template_core/blob/main/docs/ja/template-format.md) | JSON の構造 |
 
 ## ライセンス
 
