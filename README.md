@@ -29,7 +29,7 @@ PDF テンプレートファイル（`.pdfjs`）を、エディターで開く�
 
 ## インストール
 
-`.vsix` ファイルから入れます。動かすのに追加のライブラリは不要です（デザイナー・PDF 生成・フォントはすべて `.vsix` に同梱）。
+[Releases](https://github.com/ChooseChoiceNet/pdfjs_template_designer_extension/releases/latest) から `pdfjs-template-designer-0.1.0.vsix` をダウンロードして入れます。動かすのに追加のライブラリは不要です（デザイナー・PDF 生成・フォントはすべて `.vsix` に同梱）。
 
 - 「拡張機能」ビュー → 「…」 → 「VSIX からインストール…」
 - またはコマンド:

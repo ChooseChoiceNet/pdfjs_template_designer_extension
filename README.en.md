@@ -29,7 +29,7 @@ Dependencies: `core` ← `designer` ← the extension (the extension bundles the
 
 ## Installation
 
-Install from a `.vsix` file. No additional libraries are needed to run it (the designer, PDF generation and fonts are all bundled in the `.vsix`).
+Download `pdfjs-template-designer-0.1.0.vsix` from [Releases](https://github.com/ChooseChoiceNet/pdfjs_template_designer_extension/releases/latest) and install it. No additional libraries are needed to run it (the designer, PDF generation and fonts are all bundled in the `.vsix`).
 
 - Extensions view → "…" → "Install from VSIX…"
 - or from the command line:
