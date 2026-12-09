@@ -2,7 +2,7 @@
   "name": "pdfjs-template-designer",
   "displayName": "PDF Template Designer (.pdfjs)",
   "description": "%description%",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "pdfjs-template",
   "license": "Apache-2.0",
   "private": true,

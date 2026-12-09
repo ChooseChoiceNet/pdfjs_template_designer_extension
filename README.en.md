@@ -29,17 +29,17 @@ Dependencies: `core` ← `designer` ← the extension (the extension bundles the
 
 ## Installation
 
-Download `pdfjs-template-designer-0.1.1.vsix` from [Releases](https://github.com/ChooseChoiceNet/pdfjs_template_designer_extension/releases/latest) and install it. No additional libraries are needed to run it (the designer, PDF generation and fonts are all bundled in the `.vsix`).
+Download `pdfjs-template-designer-0.1.2.vsix` from [Releases](https://github.com/ChooseChoiceNet/pdfjs_template_designer_extension/releases/latest) and install it. No additional libraries are needed to run it (the designer, PDF generation and fonts are all bundled in the `.vsix`).
 
 - Extensions view → "…" → "Install from VSIX…"
 - or from the command line:
 
 ```bash
-code --install-extension pdfjs-template-designer-0.1.1.vsix
+code --install-extension pdfjs-template-designer-0.1.2.vsix
 ```
 
 ```bash
-cursor --install-extension pdfjs-template-designer-0.1.1.vsix
+cursor --install-extension pdfjs-template-designer-0.1.2.vsix
 ```
 
 To build the `.vsix`, see the [development guide](./docs/en/development.md) (the build needs the core and designer sources).
