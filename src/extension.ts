@@ -1,6 +1,7 @@
 import { createEmptyDesign, defaultTemplateName, PdfTemplate, stringifyDesign, usedFontFamilies, type BuiltinFontKey, type FontSet, type Locale } from '@pdfjs-template/core'
 import * as vscode from 'vscode'
 import type { InitData, ToExtension, ToWebview } from './protocol'
+import { registerSelfUpdate } from './selfUpdate'
 import { listSystemFonts, loadSystemFont } from './systemFonts'
 
 const VIEW_TYPE = 'pdfjsTemplate.designer'
@@ -271,6 +272,7 @@ function activeCustomUri(): vscode.Uri | undefined {
 }
 
 export function activate(ctx: vscode.ExtensionContext) {
+  registerSelfUpdate(ctx, { repo: 'ChooseChoiceNet/pdfjs_template_designer_extension', section: 'pdfjsTemplate', command: 'pdfjsTemplate.checkForUpdates' })
   ctx.subscriptions.push(
     vscode.window.registerCustomEditorProvider(VIEW_TYPE, new DesignerProvider(ctx), {
       webviewOptions: { retainContextWhenHidden: true },

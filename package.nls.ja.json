@@ -4,5 +4,7 @@
   "command.new": "新しい PDF テンプレートを作成",
   "command.openDesigner": "デザイナーで開く",
   "command.openAsText": "JSON（テキスト）で開く",
-  "command.exportPdf": "PDF を出力"
+  "command.exportPdf": "PDF を出力",
+  "command.checkForUpdates": "更新を確認",
+  "config.autoUpdate": "1 日に 1 回、GitHub のリリースに新しいバージョンがないかを確かめ、あれば更新を勧める（`.vsix` から入れた拡張は VS Code / Cursor が更新しないため）。コマンドパレットの「更新を確認」でいつでも確かめられる。"
 }

@@ -42,6 +42,16 @@ code --install-extension pdfjs-template-designer-0.1.2.vsix
 cursor --install-extension pdfjs-template-designer-0.1.2.vsix
 ```
 
+### 更新
+
+2 回目からは、拡張が自分で更新します。
+
+- 1 日に 1 回、起動したときに GitHub の Releases に新しいバージョンがないかを確かめます
+- 新しいバージョンがあれば通知が出ます。「更新する」を押すと `.vsix` をダウンロードして入れ直します
+- 入れ直したあと、ウィンドウを再読み込みすると新しいバージョンになります
+- コマンドパレットの「PDF Template: 更新を確認」で、いつでも確かめられます
+- 自動で確かめないようにするには、設定 `pdfjsTemplate.autoUpdate` を `false` にします
+
 `.vsix` の作り方は [開発ガイド](./docs/ja/development.md) を参照してください（ビルドには core / designer のソースが必要です）。
 
 ## 使い方

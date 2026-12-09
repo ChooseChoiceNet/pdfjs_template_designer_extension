@@ -42,6 +42,16 @@ code --install-extension pdfjs-template-designer-0.1.2.vsix
 cursor --install-extension pdfjs-template-designer-0.1.2.vsix
 ```
 
+### Updates
+
+After the first install, the extension updates itself.
+
+- Once a day at startup, it checks GitHub Releases for a new version
+- When there is one, a notification offers to update: "Update" downloads the `.vsix` and installs it
+- Reload the window to use the new version
+- "PDF Template: Check for Updates" in the command palette checks at any time
+- Set `pdfjsTemplate.autoUpdate` to `false` to stop the daily check
+
 To build the `.vsix`, see the [development guide](./docs/en/development.md) (the build needs the core and designer sources).
 
 ## Getting started

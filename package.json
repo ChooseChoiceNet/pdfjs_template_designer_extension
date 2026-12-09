@@ -13,7 +13,7 @@
   "keywords": ["pdf", "template", "report", "designer"],
   "main": "./dist/extension.cjs",
   "l10n": "./l10n",
-  "activationEvents": [],
+  "activationEvents": ["onStartupFinished"],
   "contributes": {
     "customEditors": [
       {
@@ -29,11 +29,22 @@
         "extensions": [".pdfjs"]
       }
     ],
+    "configuration": {
+      "title": "PDF Template Designer",
+      "properties": {
+        "pdfjsTemplate.autoUpdate": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.autoUpdate%"
+        }
+      }
+    },
     "commands": [
       { "command": "pdfjsTemplate.new", "title": "%command.new%", "category": "PDF Template" },
       { "command": "pdfjsTemplate.openDesigner", "title": "%command.openDesigner%", "category": "PDF Template", "icon": "$(layout)" },
       { "command": "pdfjsTemplate.openAsText", "title": "%command.openAsText%", "category": "PDF Template", "icon": "$(json)" },
-      { "command": "pdfjsTemplate.exportPdf", "title": "%command.exportPdf%", "category": "PDF Template", "icon": "$(file-pdf)" }
+      { "command": "pdfjsTemplate.exportPdf", "title": "%command.exportPdf%", "category": "PDF Template", "icon": "$(file-pdf)" },
+      { "command": "pdfjsTemplate.checkForUpdates", "title": "%command.checkForUpdates%", "category": "PDF Template" }
     ],
     "menus": {
       "explorer/context": [
