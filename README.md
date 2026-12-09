@@ -29,17 +29,17 @@ PDF テンプレートファイル（`.pdfjs`）を、エディターで開く�
 
 ## インストール
 
-[Releases](https://github.com/ChooseChoiceNet/pdfjs_template_designer_extension/releases/latest) から `pdfjs-template-designer-0.1.2.vsix` をダウンロードして入れます。動かすのに追加のライブラリは不要です（デザイナー・PDF 生成・フォントはすべて `.vsix` に同梱）。
+[Releases](https://github.com/ChooseChoiceNet/pdfjs_template_designer_extension/releases/latest) から `pdfjs-template-designer-0.1.3.vsix` をダウンロードして入れます。動かすのに追加のライブラリは不要です（デザイナー・PDF 生成・フォントはすべて `.vsix` に同梱）。
 
 - 「拡張機能」ビュー → 「…」 → 「VSIX からインストール…」
 - またはコマンド:
 
 ```bash
-code --install-extension pdfjs-template-designer-0.1.2.vsix
+code --install-extension pdfjs-template-designer-0.1.3.vsix
 ```
 
 ```bash
-cursor --install-extension pdfjs-template-designer-0.1.2.vsix
+cursor --install-extension pdfjs-template-designer-0.1.3.vsix
 ```
 
 ### 更新
