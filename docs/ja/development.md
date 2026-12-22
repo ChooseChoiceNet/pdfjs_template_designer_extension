@@ -35,6 +35,25 @@ cd packages/pdfjs-template-vscode && npx @vscode/vsce package --no-dependencies 
 `dist-vsix/pdfjs-template-designer-<version>.vsix` ができます（約 12 MB。大半はフォント）。
 Marketplace に公開するときは、`package.json` の `publisher`・`repository`・`icon` を設定し、`LICENSE` を置いてから `vsce publish` を使ってください。
 
+## リリース前の確認（自動更新のテスト）
+
+`.vsix` を作ったら、GitHub に公開する前に必ず次を実行します。
+公開した版の更新処理が壊れていると、その版の利用者は自動では上がれなくなるためです。
+
+```bash
+npm run update-test -- packages/pdfjs-template-vscode
+```
+
+- インストールされている Cursor と VS Code を、専用の一時フォルダで起動します（普段の設定や拡張には触れません）
+- `dist-vsix/` のいちばん新しい `.vsix` を、更新処理（`src/selfUpdate.ts` の `installVsix`）で入れられるかを確かめます
+- 最後に「✔ どのエディタでも更新できます」と出れば公開して構いません。「✖」なら公開しないでください
+- Claude Code などのサンドボックスの中ではエディタを起動できません。サンドボックスの外で実行してください
+
+公開するときは、次の 2 つも守ります（今まで出した版の更新処理が、これを前提にしています）。
+
+- タグは `v<version>`、ファイル名は `pdfjs-template-designer-<version>.vsix`
+- `.vsix` は GitHub の Releases にファイルとして上げる（GitHub が SHA-256 を付け、更新処理がそれと照らし合わせます）
+
 ## 構成
 
 | ファイル | 役割 |

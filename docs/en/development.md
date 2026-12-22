@@ -35,6 +35,21 @@ cd packages/pdfjs-template-vscode && npx @vscode/vsce package --no-dependencies 
 This creates `dist-vsix/pdfjs-template-designer-<version>.vsix` (about 12 MB, mostly fonts).
 To publish to the Marketplace, set `publisher`, `repository` and `icon` in `package.json`, add a `LICENSE`, then use `vsce publish`.
 
+## Before a release (self-update test)
+
+After building the `.vsix`, run this before publishing it on GitHub.
+If the update code of a published version is broken, its users can no longer update by themselves.
+
+```bash
+npm run update-test -- packages/pdfjs-template-vscode
+```
+
+- Starts the installed Cursor and VS Code with throwaway folders (your own settings and extensions are not touched)
+- Checks that the newest `.vsix` in `dist-vsix/` installs with the update code (`installVsix` in `src/selfUpdate.ts`)
+- Publish only when it ends with "✔". It cannot start the editors inside a sandbox (such as Claude Code's)
+
+When publishing, keep the tag `v<version>` and the file name `pdfjs-template-designer-<version>.vsix`, uploaded as a release asset (the update checks it against the SHA-256 GitHub gives it).
+
 ## Structure
 
 | File | Role |
